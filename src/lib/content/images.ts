@@ -78,12 +78,32 @@ export const productImages = {
 
 export type ImageAsset = { src: string; alt: string; caption?: string };
 
+/**
+ * Division photography.
+ *
+ * A division appears here only when ORIGINA holds a photograph of *that
+ * division's own subject*. B-Melanox is currently the only one that does.
+ *
+ * Six entries were removed because they presented founder portraits and
+ * generic product shots as division imagery:
+ *
+ *   labs         -> "receiving recognition from dermatology peers"
+ *   bettyworld   -> "discussing skin-care formulation"
+ *   bvalence     -> "in her clinical environment"
+ *   novia        -> "representing ORIGINA institutional science"
+ *   skin-safari  -> "sharing a community event moment"
+ *   divine       -> "personal-care product in an active lifestyle setting"
+ *
+ * The alt text was accurate; the subject was wrong. A photograph of the
+ * founder is not a picture of a division, and DIVINE (planned) and BValence
+ * (research) are not yet operational — product imagery on either would imply a
+ * commercial product that does not exist.
+ *
+ * `DivisionCard` renders a typographic plate for divisions absent from this
+ * map, so the grid stays deliberate rather than looking broken. Add an entry
+ * back only when that division's own photography exists; the shortfall is
+ * tracked in `docs/client-photography-requirements.md`.
+ */
 export const divisionImages: Record<string, ImageAsset> = {
-  labs: founderImages.recognition,
   "b-melanox": productImages.pigmentCorrector,
-  bettyworld: founderImages.formulation,
-  bvalence: founderImages.portraitClinical,
-  divine: productImages.lifestyleOne,
-  novia: founderImages.lifestyle,
-  "skin-safari": founderImages.community,
 };

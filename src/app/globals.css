@@ -790,6 +790,24 @@ h4 {
     @apply relative h-40 overflow-hidden sm:h-48;
   }
 
+  /*
+   * Typographic plate — the media slot for a division with no photography of
+   * its own. Same height as the image, so the grid keeps its rhythm; the gold
+   * hairline and serif remit make it read as composed rather than empty.
+   */
+  .division-card-plate {
+    @apply relative flex h-40 items-end overflow-hidden border-b border-brand-rule bg-noir-deep p-6 sm:h-48;
+  }
+
+  .division-card-plate > span {
+    @apply font-serif text-[1.35rem] leading-tight text-gold-light/80 transition-colors sm:text-[1.6rem];
+    text-wrap: balance;
+  }
+
+  .division-card:hover .division-card-plate > span {
+    @apply text-gold-light;
+  }
+
   .division-card-body {
     @apply flex flex-1 flex-col p-6;
   }
