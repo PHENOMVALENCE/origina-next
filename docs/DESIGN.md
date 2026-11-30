@@ -112,6 +112,55 @@ language of fashion and agency sites; institutions use generous, confident, read
 instances of sub-11px type on the public site were raised to 12px, including enquiry form labels
 that had been rendering at 9px.
 
+The floor was enforced on the **admin** workspace on 2026-11-30, which the public-site pass had not
+covered. It carried 10 distinct sizes below the floor, the smallest at `0.42rem` — **6.7px**. The
+admin now uses a five-step interface scale: 11 / 12 / 13 / 14 / 15px, plus serif headings.
+`tests/design-system.test.ts` fails the build if anything drops below the floor again.
+
+### The scale is fluid (2026-11-30)
+
+Sizes were stepped at `sm`/`lg`/`xl`, so a 430px phone and a 767px tablet rendered identical display
+type and sizes jumped at breakpoints. They now interpolate with `clamp()`. The clamp endpoints are
+the sizes the stepped scale already agreed, so nothing changed at the extremes:
+
+| Token | Value | 320px | 430px | 768px | 1440px |
+|---|---|---|---|---|---|
+| `--text-display` | `clamp(2.6rem, 1.55rem + 5.25vw, 5.75rem)` | 41.6px | 47.4px | 65.1px | 92.0px |
+| `--text-title` | `clamp(2rem, 1.39rem + 3.07vw, 3.35rem)` | 32.1px | 35.4px | 45.8px | 53.6px |
+| `--text-lead` | `clamp(1.5rem, 1.2rem + 1.48vw, 2.15rem)` | 24.0px | 25.6px | 30.6px | 34.4px |
+| `--text-eyebrow` | `clamp(0.6875rem, 0.625rem + 0.3125vw, 0.75rem)` | 11.0px | 11.3px | 12.0px | 12.0px |
+
+Measured in-browser, not computed. `--text-intro` (18px) and `--text-body` (17px) are fixed; they
+are reading sizes, not display sizes, and should not grow with the viewport.
+
+Paired line-heights (`--text-*--line-height`) sit between the old per-breakpoint values, because a
+single token cannot be responsive. Each is within ~1px of the old value at the sizes it is read at.
+
+### State, commerce and motion roles (2026-11-30)
+
+Added alongside `--color-brand-*` for the commerce work. Every state colour is AA-compliant as text
+on `--color-paper`, with the measured ratio recorded in `globals.css`:
+
+| Role | Token | Ratio on paper |
+|---|---|---|
+| Success | `--color-state-success` `#566b46` | 5.6:1 |
+| Warning | `--color-state-warning` `#8a5a12` | 5.7:1 |
+| Danger | `--color-state-danger` `#8f1d21` | 8.6:1 |
+| Info | `--color-state-info` `#3a332c` | 12:1 |
+
+`--color-state-danger` is deliberately a shade off `--color-crimson` (`#7a171b`) so a UI error is
+never read as the B-Melanox division accent. Each role has a `-wash` ground and a `-dark` pairing
+for noir. Availability uses `--color-stock-{in,low,out}`; **out-of-stock is neutral, not red** — an
+unavailable product is not an error.
+
+**State is never signalled by colour alone** (WCAG 1.4.1): every banner, badge and availability
+indicator carries a word or icon.
+
+Motion durations are the midpoints of the agreed bands — `--duration-feedback` 160ms,
+`--duration-dropdown` 220ms, `--duration-drawer` 300ms, `--duration-reveal` 480ms,
+`--duration-image` 500ms — with `--ease-standard`, `--ease-entrance` and `--ease-exit`. The
+design-system tests assert each duration stays inside its band.
+
 ### Faces
 
 - **Serif** — Source Serif 4. All headings, pull quotes, statistics, and section indices. (Replaced

@@ -63,6 +63,8 @@ Open [http://localhost:3000](http://localhost:3000).
 | `npm run dev` | Dev server (Turbopack) |
 | `npm run build` | Production build + TypeScript check |
 | `npm run lint` | ESLint |
+| `npm test` | Vitest — unit and design-system guards |
+| `npm run test:watch` | Vitest in watch mode |
 | `npm run db:push` | Push Drizzle schema to Postgres |
 
 ## Documentation
