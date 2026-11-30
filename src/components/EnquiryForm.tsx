@@ -5,17 +5,13 @@ import { useActionState } from "react";
 import { submitEnquiry, type EnquiryActionState } from "@/app/(site)/contact/actions";
 import { enquirySubjectOptions } from "@/lib/content/contact";
 import { contactDataNotice } from "@/lib/content/privacy";
+import { SelectField, TextAreaField, TextField } from "@/components/ui/Field";
+import { StateBanner } from "@/components/ui/StateBanner";
 
 const initialState: EnquiryActionState = {};
 
 function isValidSubject(value: string): value is keyof typeof enquirySubjectOptions {
   return value in enquirySubjectOptions;
-}
-
-function fieldClass(hasError: boolean): string {
-  return `min-h-11 w-full border-0 border-b bg-transparent py-3 text-base outline-none transition-colors ${
-    hasError ? "border-crimson" : "border-form-border focus:border-crimson"
-  }`;
 }
 
 export function EnquiryForm({
@@ -34,19 +30,21 @@ export function EnquiryForm({
   if (sentReference) {
     return (
       <div className="border border-form-border bg-form-bg p-4 sm:p-8 lg:p-12">
-        <div className="relative overflow-hidden rounded-none bg-gradient-to-br from-noir-soft to-noir p-8 text-ivory sm:p-12" role="status">
-          <span className="inline-grid h-14 w-14 place-items-center rounded-none border border-crimson text-xl text-crimson">
+        {/* Flat noir with a gold rule — the institutional register. This was a
+            two-tone gradient panel. */}
+        <div className="relative overflow-hidden rounded-none border-t-2 border-brand-accent bg-noir p-8 text-ivory sm:p-12" role="status">
+          <span className="inline-grid h-14 w-14 place-items-center rounded-none border border-gold text-xl text-gold" aria-hidden="true">
             ✓
           </span>
-          <h2 className="mt-6 font-serif text-4xl sm:text-5xl">Message received.</h2>
+          <h2 className="mt-6 font-serif text-title">Message received.</h2>
           <p className="mt-4 max-w-lg text-sm muted-on-dark">
             Thank you for writing to Origina. Your enquiry is now in our review queue and the
             appropriate team will respond using the details you supplied.
           </p>
-          <p className="mt-8 border-t border-crimson/30 pt-5 text-[0.75rem] uppercase tracking-[0.14em] text-crimson">
+          <p className="mt-8 border-t border-gold/30 pt-5 text-eyebrow uppercase tracking-[0.14em] text-gold-light">
             Reference · {sentReference}
           </p>
-          <Link href="/contact#enquiry-form" className="btn-primary mt-6 inline-flex">
+          <Link href="/contact#enquiry-form" className="btn-gold mt-6 inline-flex">
             Send another enquiry
           </Link>
         </div>
@@ -63,124 +61,94 @@ export function EnquiryForm({
         </div>
 
         {errors.form ? (
-          <div
-            className="border-l-4 border-crimson bg-crimson-wash px-4 py-3 text-sm text-crimson-ink sm:col-span-2"
-            role="alert"
-          >
+          <StateBanner tone="danger" className="sm:col-span-2">
             {errors.form}
-          </div>
+          </StateBanner>
         ) : null}
 
-        <div className="flex flex-col gap-2">
-          <label htmlFor="name" className="text-[0.75rem] font-semibold uppercase tracking-[0.14em]">
-            Full name
-          </label>
-          <input
-            id="name"
-            name="name"
-            maxLength={100}
-            autoComplete="name"
-            required
-            defaultValue={values?.name ?? ""}
-            className={fieldClass(Boolean(errors.name))}
-          />
-          {errors.name ? <span className="text-xs text-crimson">{errors.name}</span> : null}
-        </div>
+        <TextField
+          id="name"
+          name="name"
+          label="Full name"
+          maxLength={100}
+          autoComplete="name"
+          required
+          defaultValue={values?.name ?? ""}
+          error={errors.name}
+        />
 
-        <div className="flex flex-col gap-2">
-          <label htmlFor="email" className="text-[0.75rem] font-semibold uppercase tracking-[0.14em]">
-            Email address
-          </label>
-          <input
-            id="email"
-            name="email"
-            type="email"
-            maxLength={190}
-            autoComplete="email"
-            required
-            defaultValue={values?.email ?? ""}
-            className={fieldClass(Boolean(errors.email))}
-          />
-          {errors.email ? <span className="text-xs text-crimson">{errors.email}</span> : null}
-        </div>
+        <TextField
+          id="email"
+          name="email"
+          type="email"
+          label="Email address"
+          maxLength={190}
+          autoComplete="email"
+          required
+          defaultValue={values?.email ?? ""}
+          error={errors.email}
+        />
 
-        <div className="flex flex-col gap-2">
-          <label htmlFor="organization" className="text-[0.75rem] font-semibold uppercase tracking-[0.14em]">
-            Organisation <span className="font-normal text-stone-deep">Optional</span>
-          </label>
-          <input
-            id="organization"
-            name="organization"
-            maxLength={150}
-            autoComplete="organization"
-            defaultValue={values?.organization ?? ""}
-            className={fieldClass(Boolean(errors.organization))}
-          />
-          {errors.organization ? (
-            <span className="text-xs text-crimson">{errors.organization}</span>
-          ) : null}
-        </div>
+        <TextField
+          id="organization"
+          name="organization"
+          label="Organisation"
+          optional
+          maxLength={150}
+          autoComplete="organization"
+          defaultValue={values?.organization ?? ""}
+          error={errors.organization}
+        />
 
-        <div className="flex flex-col gap-2">
-          <label htmlFor="phone" className="text-[0.75rem] font-semibold uppercase tracking-[0.14em]">
-            Phone <span className="font-normal text-stone-deep">Optional</span>
-          </label>
-          <input
-            id="phone"
-            name="phone"
-            type="tel"
-            maxLength={40}
-            autoComplete="tel"
-            defaultValue={values?.phone ?? ""}
-            className={fieldClass(Boolean(errors.phone))}
-          />
-          {errors.phone ? <span className="text-xs text-crimson">{errors.phone}</span> : null}
-        </div>
+        <TextField
+          id="phone"
+          name="phone"
+          type="tel"
+          label="Phone"
+          optional
+          maxLength={40}
+          autoComplete="tel"
+          defaultValue={values?.phone ?? ""}
+          error={errors.phone}
+        />
 
-        <div className="flex flex-col gap-2 sm:col-span-2">
-          <label htmlFor="subject" className="text-[0.75rem] font-semibold uppercase tracking-[0.14em]">
-            Enquiry type
-          </label>
-          <select
-            id="subject"
-            name="subject"
-            required
-            defaultValue={initialSubject}
-            className={fieldClass(Boolean(errors.subject))}
-          >
-            <option value="">Choose enquiry category</option>
-            {Object.entries(enquirySubjectOptions).map(([value, label]) => (
-              <option key={value} value={value}>
-                {label}
-              </option>
-            ))}
-          </select>
-          {errors.subject ? <span className="text-xs text-crimson">{errors.subject}</span> : null}
-        </div>
+        <SelectField
+          id="subject"
+          name="subject"
+          label="Enquiry type"
+          required
+          defaultValue={initialSubject}
+          error={errors.subject}
+          fieldClassName="sm:col-span-2"
+        >
+          <option value="">Choose enquiry category</option>
+          {Object.entries(enquirySubjectOptions).map(([value, label]) => (
+            <option key={value} value={value}>
+              {label}
+            </option>
+          ))}
+        </SelectField>
 
-        <div className="flex flex-col gap-2 sm:col-span-2">
-          <label htmlFor="message" className="text-[0.75rem] font-semibold uppercase tracking-[0.14em]">
-            Your message
-          </label>
-          <textarea
-            id="message"
-            name="message"
-            minLength={30}
-            maxLength={5000}
-            required
-            defaultValue={values?.message ?? ""}
-            aria-describedby="message-help"
-            className={`min-h-[150px] resize-y ${fieldClass(Boolean(errors.message))}`}
-          />
-          <span id="message-help" className="text-xs text-stone-deep">
-            Include the context, opportunity, timing, and next step you are requesting.
-          </span>
-          <p className="border-l-2 border-crimson/30 pl-3 text-xs text-stone-deep">{contactDataNotice}</p>
-          {errors.message ? <span className="text-xs text-crimson">{errors.message}</span> : null}
-        </div>
+        <TextAreaField
+          id="message"
+          name="message"
+          label="Your message"
+          minLength={30}
+          maxLength={5000}
+          required
+          defaultValue={values?.message ?? ""}
+          hint="Include the context, opportunity, timing, and next step you are requesting."
+          error={errors.message}
+          fieldClassName="sm:col-span-2"
+          className="min-h-[150px]"
+        />
+
+        <p className="border-l-2 border-brand-rule pl-3 text-[0.8125rem] leading-relaxed text-stone-deep sm:col-span-2">
+          {contactDataNotice}
+        </p>
 
         <div className="flex flex-col gap-4 sm:col-span-2 sm:flex-row sm:items-center sm:justify-between">
-          <p className="max-w-xs text-[0.75rem] text-stone-deep">
+          <p className="max-w-xs text-[0.8125rem] text-stone-deep">
             By submitting, you consent to Origina using these details to respond to your enquiry.
           </p>
           <button
