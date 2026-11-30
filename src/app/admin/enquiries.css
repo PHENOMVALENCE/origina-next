@@ -1,21 +1,33 @@
+/*
+ * Enquiries inbox.
+ *
+ * Consumes the semantic role layer from `src/app/globals.css`. It previously
+ * read `--gold`, `--noir` and `--serif`, which were local aliases declared in
+ * admin.css; those are gone, so everything here now reads the real tokens.
+ * Same three rules as admin.css: tokens not hex, radius 0, nothing below the
+ * 11px (0.6875rem) interface floor.
+ */
+
 .enquiry-metrics {
   grid-template-columns: repeat(4, 1fr);
 }
 
 .enquiry-metrics a {
   text-decoration: none;
-  transition: transform 0.2s, border-color 0.2s;
+  transition: transform var(--duration-feedback) var(--ease-standard),
+    border-color var(--duration-feedback) var(--ease-standard);
 }
 
 .enquiry-metrics a:hover {
-  border-color: var(--gold);
+  border-color: var(--color-brand-accent);
   transform: translateY(-2px);
 }
 
 .inbox-filters {
   align-items: end;
-  background: #f5f0e8;
-  border-radius: 0.75rem;
+  background: var(--color-paper-sunk);
+  border-radius: 0;
+  border: 1px solid var(--color-rule-soft);
   display: grid;
   gap: 1rem;
   grid-template-columns: 2fr 1fr auto auto;
@@ -23,40 +35,47 @@
   padding: 1rem;
 }
 
+/* Unread rows carry the gold thread as a tint plus a left rule, so the state
+   is not signalled by colour alone. */
 .enquiry-table tr.is-new td {
-  background: rgba(181, 146, 74, 0.07);
+  background: color-mix(in srgb, var(--color-brand-accent) 7%, transparent);
+}
+
+.enquiry-table tr.is-new td:first-child {
+  box-shadow: inset 2px 0 0 var(--color-brand-accent);
 }
 
 .message-preview {
-  color: #786d63;
+  color: var(--color-stone-deep);
   display: inline-block;
   max-width: 370px;
 }
 
 .badge-status.status-in_progress {
-  background: #e8e2f1;
-  color: #594676;
+  background: var(--color-state-warning-wash);
+  color: var(--color-state-warning);
 }
 
 .badge-status.status-replied {
-  background: #dfece8;
-  color: #315b50;
+  background: var(--color-state-success-wash);
+  color: var(--color-state-success);
 }
 
 .badge-status.status-archived {
-  background: #e8e5e1;
-  color: #6b6259;
+  background: var(--color-state-info-wash);
+  color: var(--color-state-info);
 }
 
 .priority-high {
-  background: #7a171b;
-  border-radius: 99px;
-  color: #fff;
+  background: var(--color-state-danger);
+  border-radius: 0;
+  color: var(--color-ivory);
   display: inline-block;
-  font-size: 0.5rem;
+  font-size: 0.6875rem; /* was 0.5rem / 8px */
+  font-weight: 600;
   letter-spacing: 0.08em;
   margin-left: 0.35rem;
-  padding: 0.28rem 0.5rem;
+  padding: 0.22rem 0.5rem;
   text-transform: uppercase;
 }
 
@@ -68,19 +87,25 @@
 }
 
 .admin-pagination a {
-  border: 1px solid #d3c8bb;
-  border-radius: 0.4rem;
-  color: var(--noir);
+  border: 1px solid var(--color-form-border);
+  border-radius: 0;
+  color: var(--color-ink);
   display: grid;
-  height: 36px;
+  height: 2.75rem; /* 44px touch target */
+  min-width: 2.75rem;
   place-items: center;
   text-decoration: none;
-  width: 36px;
+  transition: border-color var(--duration-feedback) var(--ease-standard);
+}
+
+.admin-pagination a:hover {
+  border-color: var(--color-rule-strong);
 }
 
 .admin-pagination a.active {
-  background: var(--gold);
-  border-color: var(--gold);
+  background: var(--color-brand-action);
+  border-color: var(--color-brand-action);
+  color: var(--color-brand-action-text);
 }
 
 .enquiry-toolbar {
@@ -99,7 +124,7 @@
 
 .enquiry-heading {
   align-items: start;
-  border-bottom: 1px solid #ded5ca;
+  border-bottom: 1px solid var(--color-rule);
   display: flex;
   gap: 1rem;
   justify-content: space-between;
@@ -109,8 +134,8 @@
 
 .enquiry-heading span,
 .sender-grid span {
-  color: #786c61;
-  font-size: 0.55rem;
+  color: var(--color-stone-deep);
+  font-size: 0.6875rem; /* was 0.55rem / 8.8px */
   letter-spacing: 0.12em;
   text-transform: uppercase;
 }
@@ -118,13 +143,14 @@
 .enquiry-heading h2 {
   font-size: 2.2rem;
   margin-top: 0.3rem;
-  font-family: var(--serif);
+  font-family: var(--font-serif);
   font-weight: 500;
+  letter-spacing: -0.012em;
 }
 
 .enquiry-heading time {
-  color: #786c61;
-  font-size: 0.68rem;
+  color: var(--color-stone-deep);
+  font-size: 0.8125rem; /* was 0.68rem */
 }
 
 .sender-grid {
@@ -135,22 +161,24 @@
 }
 
 .sender-grid > div {
-  border-bottom: 1px solid #e3dbd1;
+  border-bottom: 1px solid var(--color-rule-soft);
   padding-bottom: 1rem;
 }
 
 .sender-grid strong,
 .sender-grid a {
-  color: var(--noir);
+  color: var(--color-ink);
   display: block;
-  font: 500 1.05rem var(--serif);
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  font-weight: 500;
   margin-top: 0.3rem;
 }
 
 .message-body {
-  background: #fffaf2;
-  border-left: 3px solid var(--gold);
-  font-size: 0.9rem;
+  background: var(--color-form-bg);
+  border-left: 3px solid var(--color-brand-accent);
+  font-size: 0.9375rem; /* was 0.9rem */
   line-height: 1.9;
   margin-bottom: 2rem;
   padding: 1.5rem;
