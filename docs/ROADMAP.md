@@ -8,6 +8,21 @@ this file describes the plan, not day-to-day state.
 > public site's design: how it looks, feels, and presents information. See `docs/DESIGN.md` for the
 > standard and Phase 6 below for what remains.
 
+> **⚠️ Scope change (2026-11-30).** This file's scope is now the **institutional site only**.
+> `origina-next` has been rescoped as the successor to both the PHP site *and*
+> `origina-laravel`, which adds the entire commercial platform — catalogue, cart, checkout,
+> orders, payments, inventory, fulfillment, customer accounts, manufacturing and serialized
+> QR verification. None of that exists here today.
+>
+> The phased plan for the platform lives in
+> [`docs/redevelopment/04-implementation-roadmap.md`](redevelopment/04-implementation-roadmap.md),
+> which also records how the two documents are reconciled. Phase 6 below remains valid and its
+> open items remain real. Note that "the backend is built and parked" refers to the
+> *institutional* backend (enquiries, publications, users, analytics, audit) — it does **not**
+> mean a commerce backend exists.
+>
+> Start with [`docs/redevelopment/01-current-state-audit.md`](redevelopment/01-current-state-audit.md).
+
 ## Phase 1 — Foundation ✅ complete
 
 - Scaffold (Next.js 16, TypeScript, Tailwind v4, ESLint)

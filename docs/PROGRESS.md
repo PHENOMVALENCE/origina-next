@@ -4,7 +4,69 @@ Living record of what's been done, session by session. Update this in the same c
 immediately following `docs:` commit) whenever meaningful progress lands. Newest entries at top.
 See `docs/ROADMAP.md` for the phased plan this is tracked against.
 
+## Session 2026-11-30 — Phase 0 audit, full platform redevelopment
+
+**Scope changed.** `origina-next` is now the successor to both the PHP site and
+`origina-laravel`, not the PHP site alone. That adds the entire commercial platform. Phase 0 of
+the redevelopment is complete; four documents landed under `docs/redevelopment/`.
+
+**What was verified at source level** (status claims in `README.md`, `ROADMAP.md` and this file
+were treated as hypotheses and checked against code):
+
+- **Commerce has no front end anywhere.** The PHP repo carries `css/products.css` and
+  `img/products/` but no shop, product, cart or order page. `origina-laravel` is the *only*
+  implementation of ORIGINA commerce, so it is the sole specification. This is a first
+  implementation, not a redesign.
+- **No customer identity exists.** Roles are `owner | admin | editor`; the only authentication in
+  the application is staff authentication for `/admin`.
+- **16 image files exist in total**, identical across all three repositories: 2 brand marks,
+  9 founder portraits, 5 B-Melanox photographs. No laboratory, packaging, texture, Africa,
+  culture, facility or non-B-Melanox product photography. This is the binding constraint on the
+  editorial redesign.
+- **`/updates/[slug]` does not exist.** Laravel serves it; here the whole archive body renders
+  inline in a `<details>` element. No canonical URL per publication, no sitemap entry, no
+  per-article metadata. `publications.slug` is unique and unused.
+- **Database failure renders as "no content".** `catch { items = [] }` on `/updates` and
+  `/contact` makes an outage indistinguishable from an empty archive.
+- **`admin.css` carries 35 hardcoded hex values and zero `var(--color-*)` references**, plus 9
+  non-zero `border-radius` declarations against the squared-radius rule. `enquiries.css` adds 10
+  more hex literals and 1 radius violation.
+- **No CSP or HSTS** (Laravel ships both in production); **no test suite of any kind** (Laravel has
+  12 feature test files including checkout concurrency and OpenAPI contract parity).
+
+**Business rules extracted from Laravel services** (not from its docs — the services are what
+executes): integer TZS money, caps of 100,000,000 / 99 per line / 50 products per checkout;
+`checkout_key` idempotency under a user-level lock; `ksort` + sorted `lockForUpdate` for
+deadlock-free stock decrements; the 5-state order lifecycle with paid-cancellation refused and
+tracking required for dispatch; manual payment reconciliation with unique receipt references;
+batch `draft → quality_review → released` with units generated only in draft and expired batches
+refused; 256-bit verification tokens, keyed daily visitor hashes, 90-day scan retention.
+
+**Design research conducted first-hand:** Baymard's cart-abandonment research (70.22% average;
+18% of non-browsing abandonment attributable to forced account creation, which settles the
+guest-checkout question the brief raises) and Nécessaire (the ratings-and-discount pattern ORIGINA
+must not copy, since it has no approved ratings or promotions). Aesop returned HTTP 403 to
+automated access and was not assessed.
+
+**Validation baseline executed:** `npm run lint` passes clean; `npm run build` passes, 32 paths
+rendered.
+
+**Documents:** [`01-current-state-audit.md`](redevelopment/01-current-state-audit.md) ·
+[`02-laravel-feature-parity.md`](redevelopment/02-laravel-feature-parity.md) ·
+[`03-design-direction.md`](redevelopment/03-design-direction.md) ·
+[`04-implementation-roadmap.md`](redevelopment/04-implementation-roadmap.md)
+
+**Blocked on the business:** approved products, prices and availability; payment provider for
+Tanzania plus credentials; approved delivery areas and rates; verified payment instructions;
+commercial, shipping and returns policies; and whether commerce launches at all. None of these
+block building and testing workflows against fixtures — they block activation.
+
+---
+
 ## Current status (2026-08-20)
+
+> Superseded in scope by the 2026-11-30 session above. The table below remains accurate for the
+> **institutional site**; it says nothing about commerce, which does not exist here yet.
 
 **Project focus has shifted.** The migration off PHP is functionally complete. The active priority
 is now **frontend design quality** — making the public site read like a research institution.

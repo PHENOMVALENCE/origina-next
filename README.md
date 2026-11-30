@@ -6,7 +6,21 @@ replacing the PHP + SQLite implementation at `c:\xampp\htdocs\origina`. See that
 
 **Repository:** https://github.com/PHENOMVALENCE/origina-next
 
-## Status (2026-08-19)
+## Status (2026-11-30)
+
+**Scope expanded to the full platform.** `origina-next` is now the successor to both the PHP
+institutional site *and* [`origina-laravel`](https://github.com/PHENOMVALENCE/origina-laravel),
+which adds the entire commercial platform: catalogue, cart, checkout, orders, payments, inventory,
+fulfillment, customer accounts, manufacturing and serialized QR verification. **None of that exists
+here yet** — commerce has no front end in any repository, so this is a first implementation with
+Laravel as the specification.
+
+Phase 0 (audit and baseline) is complete. Start at
+[`docs/redevelopment/01-current-state-audit.md`](docs/redevelopment/01-current-state-audit.md);
+the plan is in
+[`docs/redevelopment/04-implementation-roadmap.md`](docs/redevelopment/04-implementation-roadmap.md).
+
+### Institutional site (2026-08-19)
 
 **Production-ready pending database provisioning and DNS cutover.**
 
@@ -62,6 +76,15 @@ Open [http://localhost:3000](http://localhost:3000).
 | [`docs/PROGRESS.md`](docs/PROGRESS.md) | Session-by-session log and PR history |
 | [`docs/SETUP.md`](docs/SETUP.md) | Env vars, migrations, admin, deployment |
 
+### Platform redevelopment
+
+| Doc | Contents |
+|---|---|
+| [`01-current-state-audit.md`](docs/redevelopment/01-current-state-audit.md) | Verified current state, defects, risks, asset reality |
+| [`02-laravel-feature-parity.md`](docs/redevelopment/02-laravel-feature-parity.md) | Business rules from Laravel source, parity matrix, deliberate divergences |
+| [`03-design-direction.md`](docs/redevelopment/03-design-direction.md) | Science-led editorial luxury: research, registers, tokens, anti-patterns |
+| [`04-implementation-roadmap.md`](docs/redevelopment/04-implementation-roadmap.md) | Phases 0–9, order of attack, business blockers, standing rules |
+
 ## Workflow
 
 - **`main`** — production branch; merges deploy to Vercel.
@@ -74,6 +97,14 @@ Open [http://localhost:3000](http://localhost:3000).
 - **Product photography:** `public/img/products/bmelanox-*.jpeg`
 - **Brand marks:** `public/img/brand/origina-logo.png`, `origina-mark.png`
 - **Image registry:** `src/lib/content/images.ts` (alt text, captions, division mapping)
+
+**16 images exist in total** — 2 brand marks, 9 founder portraits, 5 B-Melanox photographs,
+identical across all three repositories. There is no laboratory, packaging, texture, Africa,
+culture, facility or non-B-Melanox product photography. `images.ts` currently maps founder
+portraits onto the `bvalence`, `novia` and `skin-safari` divisions, which must stop. This is the
+binding constraint on the editorial redesign — see
+[`03-design-direction.md`](docs/redevelopment/03-design-direction.md) §3 and
+[`docs/client-photography-requirements.md`](docs/client-photography-requirements.md).
 
 ## Database migrations
 
