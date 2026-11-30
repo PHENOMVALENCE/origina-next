@@ -4,7 +4,65 @@ Living record of what's been done, session by session. Update this in the same c
 immediately following `docs:` commit) whenever meaningful progress lands. Newest entries at top.
 See `docs/ROADMAP.md` for the phased plan this is tracked against.
 
-## Session 2026-11-30 — Phase 0 audit, full platform redevelopment
+## Session 2026-11-30 (b) — Phase 1 design foundation
+
+Branch `codex/design-foundation`, stacked on `codex/redevelopment-audit` (PR #28) so the diffs stay
+reviewable and no conflict is created for the repository's auto-merge workflow.
+
+**Fluid type scale.** The scale stepped at `sm`/`lg`/`xl`, so a 430px phone and a 767px tablet
+rendered identical display type. It now interpolates with `clamp()`, with the clamp endpoints set
+to the sizes the stepped scale already agreed. Measured in a real browser: display type runs
+41.6 → 47.4 → 65.1 → 92.0px across 320/430/768/1440px, with no horizontal overflow at any width.
+
+**New token layers.** State roles (success, warning, danger, info — each with a `-wash` ground and
+a `-dark` pairing, every one AA-compliant on paper with the measured ratio recorded in the file),
+commerce roles (`--color-stock-{in,low,out}`, with out-of-stock deliberately neutral rather than
+red), motion durations and easings at the midpoints of the agreed bands, and `--grid-gutter`.
+`--color-state-danger` is a shade off `--color-crimson` so a UI error never reads as the B-Melanox
+accent.
+
+**Admin stylesheets rebuilt on the role layer.** 45 hex literals and 10 radius violations removed.
+The audit had under-reported this: the admin also carried **10 font sizes below the 11px interface
+floor, the smallest at `0.42rem` — 6.7px**. It now uses a 11/12/13/14/15px scale, 44px touch
+targets, and a flat noir sign-in ground (the radial gradient was the brief's "decorative gradient"
+anti-pattern). `enquiries.css` referenced `--gold`, `--noir` and `--serif`, which were local
+aliases declared in `admin.css`; removing those aliases would have broken it, so it was rebuilt in
+the same change.
+
+**Division imagery.** Six entries in `images.ts` presented founder portraits and generic product
+shots as division imagery — `novia` was a photograph of the founder, `divine` (status: planned) was
+a generic product shot implying a product that does not exist. All six removed; only B-Melanox,
+which has its own product photography, remains. `DivisionCard` now renders a typographic plate
+carrying the division's remit in its own colour identity, so the grid reads as composed rather
+than broken.
+
+**Accessible field primitives.** `TextField`, `TextAreaField`, `SelectField` and `StateBanner`,
+adopted immediately by `EnquiryForm` rather than shipped unused. This fixed a real defect: the old
+`fieldClass` helper set `outline-none`, removing the focus indicator (WCAG 2.4.7). Errors are now
+bound with `aria-invalid` and `aria-describedby`; previously they were visible but never announced.
+Verified with real keyboard focus — `:focus-visible` matches and renders a solid 2px outline.
+
+**Tests.** Vitest, 53 tests across 5 files, wired into `ci.yml`. Covers enquiry validation, brand
+layer resolution, field a11y helpers, imagery honesty, and design-system guards (no hex literals,
+no sub-11px type, radius 0, clamp endpoints, motion bands). Each guard was verified by injecting
+the violation it checks for and confirming it failed.
+
+**Security — unplanned.** `npm audit` surfaced **5 critical advisories** against Next.js 16.3.1,
+including unauthenticated RCE on Windows-hosted servers, in the Image Optimization API, and in
+`use cache`. Patched to **16.4.6** (non-breaking) plus the safe `npm audit fix`; `@types/node` was
+aligned to `^24` to match the Node 24 runtime. Totals: 16 vulnerabilities (1 critical, 4 high,
+11 moderate) → **4 moderate, 0 high, 0 critical**. The remaining 4 are dev-only (`drizzle-kit`)
+and need a breaking change.
+
+**Validation:** `npm run lint` clean · `npm test` 53/53 · `npm run build` passes, 42 paths.
+
+**Not done:** baseline screenshots; React components for drawer, dialog, tabs, accordion,
+pagination, toast and the quantity stepper — their CSS exists, but a component with no consumer is
+a disconnected interface, so they land with their first use in Phases 3–4.
+
+---
+
+## Session 2026-11-30 (a) — Phase 0 audit, full platform redevelopment
 
 **Scope changed.** `origina-next` is now the successor to both the PHP site and
 `origina-laravel`, not the PHP site alone. That adds the entire commercial platform. Phase 0 of

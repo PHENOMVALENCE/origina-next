@@ -76,20 +76,32 @@ each leave the product non-functional.
 - [ ] Baseline screenshots at desktop and mobile — deferred to Phase 1, where they become
       before/after pairs with something to compare against
 
-### Phase 1 — Design foundation
+### Phase 1 — Design foundation 🟨 mostly complete (2026-11-30)
 
 No commerce, no new routes. Pure foundation, and it unblocks every later phase.
 
-- [ ] Convert the stepped type scale to `clamp()`, preserving agreed endpoints (§5.1 of doc 03)
-- [ ] Add status, commerce, motion and grid tokens to the `--color-brand-*` role layer
-- [ ] Bring `admin.css` and `enquiries.css` onto the role layer — remove 45 hex literals, fix 10
-      radius violations
-- [ ] Stop mapping founder portraits to `bvalence`, `novia`, `skin-safari` in `images.ts`
-- [ ] Build the shared component set that commerce needs (form field, select, checkbox, radio,
-      quantity stepper, dialog, drawer, accordion, tabs, pagination, toast, empty/loading/error
-      states) — keyboard-operable, focus-managed
-- [ ] Introduce a test runner and the first unit tests
+- [x] Convert the stepped type scale to `clamp()`, preserving agreed endpoints (§5.1 of doc 03) —
+      verified in-browser at 320/430/768/1440px; endpoints unchanged
+- [x] Add status, commerce, motion and grid tokens to the `--color-brand-*` role layer
+- [x] Bring `admin.css` and `enquiries.css` onto the role layer — 45 hex literals and 10 radius
+      violations removed. Also fixed **10 font sizes below the 11px floor, the smallest at 6.7px**,
+      which the original audit had not caught.
+- [x] Stop mapping founder portraits to `bvalence`, `novia`, `skin-safari` in `images.ts` — six
+      entries removed; `DivisionCard` renders a typographic plate instead
+- [~] **Partial.** Shared component set. Built and in use: `TextField`, `TextAreaField`,
+      `SelectField`, `StateBanner`, all adopted by `EnquiryForm`. CSS foundations exist for
+      checkbox, radio, quantity stepper, dialog, drawer, product grid, empty/loading/error states;
+      their React components are deliberately **not** built yet, because a component with no
+      consumer is a disconnected interface. They land with their first use in Phases 3–4.
+- [x] Introduce a test runner and the first unit tests — Vitest, 53 tests across 5 files, wired
+      into CI. Each design-system guard was verified by injecting the violation it checks for.
 - [ ] Capture baseline screenshots
+
+**Unplanned, done anyway:** `npm audit` surfaced **5 critical advisories** against Next.js 16.3.1,
+including unauthenticated RCE on Windows-hosted servers and in the Image Optimization API. Patched
+to 16.4.6 (non-breaking) and ran the safe `npm audit fix`. Totals went from 16 vulnerabilities
+(1 critical, 4 high, 11 moderate) to **4 moderate, 0 high, 0 critical**. The 4 remaining are
+dev-only (`drizzle-kit`) and need a breaking change, so they are deferred to Phase 8.
 
 **Not blocked. Highest value per unit of effort.** It is also the only phase that improves the
 institutional site whether or not commerce ever launches.

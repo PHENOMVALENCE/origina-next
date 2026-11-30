@@ -113,6 +113,82 @@
   --color-border-subtle: rgba(58, 51, 44, 0.14);
   --color-border-gold: rgba(181, 146, 74, 0.35);
 
+  /* ============================================================
+   * STATE ROLES
+   *
+   * Functional interface states, not brand pigments. Every value below is
+   * AA-compliant as text on --color-paper (#fdfbf7); the measured ratio is
+   * noted so a future change can be checked rather than guessed.
+   *
+   * State is never communicated by colour alone (WCAG 1.4.1) — each state
+   * carries a label or icon. These tokens set its colour, not its meaning.
+   * ============================================================ */
+  --color-state-success: #566b46; /* 5.6:1 on paper — Deep Sage, already in the palette */
+  --color-state-warning: #8a5a12; /* 5.7:1 on paper */
+  --color-state-info: #3a332c; /* 12:1 on paper — Warm Graphite */
+
+  /*
+   * ACCESSIBILITY ADAPTATION — not a client palette colour. A UI error red,
+   * deliberately a shade off --color-crimson (#7a171b) so it is never read as
+   * the B-Melanox division accent. 8.6:1 on paper.
+   */
+  --color-state-danger: #8f1d21;
+
+  /* Wash grounds for state banners — dark state text sits on these. */
+  --color-state-success-wash: #e5efe1;
+  --color-state-warning-wash: #f7eedd;
+  --color-state-info-wash: #efebe4;
+  --color-state-danger-wash: #f6e9e7;
+
+  /* On-dark pairings: the light-ground values are too dark on noir. */
+  --color-state-success-dark: #a8c49b;
+  --color-state-warning-dark: #d9ab5e;
+  --color-state-info-dark: #b7aca0;
+  --color-state-danger-dark: #e0908f;
+
+  /* ============================================================
+   * COMMERCE ROLES
+   *
+   * Availability is a state, not a brand colour. Out-of-stock is deliberately
+   * neutral rather than red: an unavailable product is not an error.
+   * ============================================================ */
+  --color-stock-in: #566b46;
+  --color-stock-low: #8a5a12;
+  --color-stock-out: #6f6459; /* stone-deep — 4.9:1, neutral */
+
+  /* ============================================================
+   * FLUID TYPE SCALE
+   *
+   * Sizes interpolate smoothly instead of jumping at breakpoints. Each clamp
+   * is built from the endpoints the stepped scale already agreed: the lower
+   * bound is the old base size at 320px, the upper bound the old largest step.
+   * A 430px phone and a 767px tablet no longer render identical display type.
+   *
+   * Paired line-heights sit between the old per-breakpoint values, because one
+   * token cannot be responsive. Each is within ~1px of the old value at the
+   * sizes it is actually read at.
+   * ============================================================ */
+  --text-display: clamp(2.6rem, 1.55rem + 5.25vw, 5.75rem);
+  --text-display--line-height: 0.96;
+  --text-display--letter-spacing: -0.015em;
+
+  --text-title: clamp(2rem, 1.39rem + 3.07vw, 3.35rem);
+  --text-title--line-height: 1.06;
+  --text-title--letter-spacing: -0.012em;
+
+  --text-lead: clamp(1.5rem, 1.2rem + 1.48vw, 2.15rem);
+  --text-lead--line-height: 1.35;
+
+  --text-intro: 1.125rem;
+  --text-intro--line-height: 1.66;
+
+  --text-body: 1.0625rem;
+  --text-body--line-height: 1.72;
+
+  /* Interface floor is 11px (0.6875rem). Nothing may go below it. */
+  --text-eyebrow: clamp(0.6875rem, 0.625rem + 0.3125vw, 0.75rem);
+  --text-eyebrow--line-height: 1.4;
+
   --font-serif: var(--font-serif-family), "Source Serif 4", Georgia, "Times New Roman", serif;
   --font-sans: var(--font-sans-family), "Source Sans 3", system-ui, -apple-system, sans-serif;
 
@@ -121,6 +197,26 @@
   --measure-tight: 58ch;
   --header-offset: 4.25rem;
   --section-y: clamp(4rem, 7vw, 8.5rem);
+  --grid-gutter: clamp(1.5rem, 3vw, 3rem);
+
+  /* ============================================================
+   * MOTION
+   *
+   * Durations are the midpoints of the agreed interaction bands, so a change
+   * is a deliberate move within a band rather than an arbitrary number.
+   * All of it is disabled under prefers-reduced-motion (see below).
+   * ============================================================ */
+  --duration-feedback: 160ms; /* band 120–200ms — buttons, inputs */
+  --duration-dropdown: 220ms; /* band 180–250ms — menus, selects */
+  --duration-drawer: 300ms; /* band 250–350ms — bag drawer, mobile menu */
+  --duration-reveal: 480ms; /* band 350–600ms — editorial entrances */
+  --duration-image: 500ms; /* band 400–600ms — image hover scale */
+
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ease-entrance: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-exit: cubic-bezier(0.4, 0, 1, 1);
+
+  /* Retained: in use across components. Prefer the named durations above. */
   --transition-fast: 0.25s;
   --transition-med: 0.45s;
 
@@ -305,36 +401,41 @@ h4 {
   /* ============================================================
    * Editorial typography
    * ============================================================ */
+  /*
+   * These read the fluid scale tokens in @theme. Sizes interpolate with the
+   * viewport rather than stepping at sm/lg/xl; the clamp endpoints are the
+   * sizes the stepped scale already agreed.
+   */
   .display-title {
-    @apply font-serif text-[2.6rem] leading-[0.98] sm:text-[3.5rem] sm:leading-[0.95] lg:text-[5rem] xl:text-[5.75rem];
+    @apply font-serif text-display;
   }
 
   .section-title {
-    @apply mb-7 max-w-3xl font-serif text-[2rem] leading-[1.08] sm:mb-9 sm:text-[2.75rem] sm:leading-[1.04] lg:text-[3.35rem];
+    @apply mb-7 max-w-3xl font-serif text-title sm:mb-9;
   }
 
   .section-title-light {
-    @apply mb-7 max-w-3xl font-serif text-[2rem] leading-[1.08] text-ivory sm:mb-9 sm:text-[2.75rem] sm:leading-[1.04] lg:text-[3.35rem];
+    @apply mb-7 max-w-3xl font-serif text-title text-ivory sm:mb-9;
   }
 
   .lead-serif {
-    @apply font-serif text-[1.5rem] leading-[1.35] text-ink sm:text-[1.85rem] lg:text-[2.15rem];
+    @apply font-serif text-lead text-ink;
   }
 
   .lead-serif-light {
-    @apply font-serif text-[1.5rem] leading-[1.35] text-ivory/95 sm:text-[1.85rem] lg:text-[2.15rem];
+    @apply font-serif text-lead text-ivory/95;
   }
 
   .body-copy {
-    @apply text-[1.0625rem] leading-[1.72] text-ink-soft;
+    @apply text-body text-ink-soft;
   }
 
   .body-copy-light {
-    @apply text-[1.0625rem] leading-[1.72] text-muted-dark;
+    @apply text-body text-muted-dark;
   }
 
   .section-intro {
-    @apply mb-8 max-w-(--measure) text-[1.125rem] leading-[1.66] text-ink-soft sm:mb-12;
+    @apply mb-8 max-w-(--measure) text-intro text-ink-soft sm:mb-12;
   }
 
   .muted-on-dark {
@@ -347,7 +448,7 @@ h4 {
    * how Origin Gold earns institutional presence without failing contrast.
    */
   .eyebrow {
-    @apply mb-4 flex items-center gap-3 text-[0.6875rem] font-semibold uppercase tracking-[0.2em] text-brand-text-muted sm:mb-5 sm:text-[0.75rem];
+    @apply mb-4 flex items-center gap-3 text-eyebrow font-semibold uppercase tracking-[0.2em] text-brand-text-muted sm:mb-5;
   }
 
   .eyebrow::before {
@@ -689,6 +790,24 @@ h4 {
     @apply relative h-40 overflow-hidden sm:h-48;
   }
 
+  /*
+   * Typographic plate — the media slot for a division with no photography of
+   * its own. Same height as the image, so the grid keeps its rhythm; the gold
+   * hairline and serif remit make it read as composed rather than empty.
+   */
+  .division-card-plate {
+    @apply relative flex h-40 items-end overflow-hidden border-b border-brand-rule bg-noir-deep p-6 sm:h-48;
+  }
+
+  .division-card-plate > span {
+    @apply font-serif text-[1.35rem] leading-tight text-gold-light/80 transition-colors sm:text-[1.6rem];
+    text-wrap: balance;
+  }
+
+  .division-card:hover .division-card-plate > span {
+    @apply text-gold-light;
+  }
+
   .division-card-body {
     @apply flex flex-1 flex-col p-6;
   }
@@ -813,6 +932,257 @@ h4 {
 
   .reading-progress {
     @apply fixed inset-x-0 top-0 z-[60] h-0.5 origin-left scale-x-0 bg-brand-accent transition-transform duration-150;
+  }
+
+  /* ============================================================
+   * Form controls
+   *
+   * Squared, hairline-ruled, 44px minimum touch target. The focus ring is the
+   * sitewide :focus-visible outline — these do not override it.
+   * ============================================================ */
+  .field-label {
+    @apply mb-2 block text-eyebrow font-semibold uppercase tracking-[0.16em] text-brand-text-muted;
+  }
+
+  .field-optional {
+    @apply ml-2 font-normal normal-case tracking-normal text-stone-deep;
+  }
+
+  .field-control {
+    @apply block min-h-11 w-full rounded-none border border-form-border bg-form-bg px-4 py-3 text-body text-ink transition-colors;
+    transition-duration: var(--duration-feedback);
+    transition-timing-function: var(--ease-standard);
+  }
+
+  .field-control:hover:not(:disabled) {
+    @apply border-rule-strong;
+  }
+
+  .field-control:disabled {
+    @apply cursor-not-allowed bg-surface-muted text-stone-deep;
+  }
+
+  .field-control[aria-invalid="true"] {
+    @apply border-state-danger;
+  }
+
+  .field-control::placeholder {
+    @apply text-stone-deep;
+  }
+
+  /* Native select needs its own arrow once appearance is reset. */
+  .field-select {
+    @apply appearance-none bg-no-repeat pr-11;
+    background-image: linear-gradient(45deg, transparent 50%, var(--color-ink-soft) 50%),
+      linear-gradient(135deg, var(--color-ink-soft) 50%, transparent 50%);
+    background-position: calc(100% - 1.4rem) 55%, calc(100% - 1rem) 55%;
+    background-size: 0.4rem 0.4rem, 0.4rem 0.4rem;
+  }
+
+  /* Checkbox and radio: squared box, gold check, 44px hit area via the label. */
+  .field-choice {
+    @apply flex min-h-11 cursor-pointer items-start gap-3 py-2;
+  }
+
+  .field-choice input[type="checkbox"],
+  .field-choice input[type="radio"] {
+    @apply mt-0.5 h-5 w-5 shrink-0 cursor-pointer appearance-none border border-form-border bg-form-bg transition-colors;
+    transition-duration: var(--duration-feedback);
+  }
+
+  .field-choice input[type="radio"] {
+    @apply rounded-full;
+  }
+
+  .field-choice input:checked {
+    @apply border-brand-action bg-brand-action;
+  }
+
+  .field-choice input[type="checkbox"]:checked {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23f8f4ec' stroke-width='2.5' stroke-linecap='square'%3E%3Cpath d='M3 8.5l3.5 3.5L13 5'/%3E%3C/svg%3E");
+    @apply bg-contain bg-center bg-no-repeat;
+  }
+
+  .field-choice input[type="radio"]:checked {
+    box-shadow: inset 0 0 0 3px var(--color-form-bg);
+  }
+
+  .field-hint {
+    @apply mt-2 text-[0.8125rem] leading-relaxed text-stone-deep;
+  }
+
+  .field-error {
+    @apply mt-2 flex items-start gap-1.5 text-[0.8125rem] leading-relaxed text-state-danger;
+  }
+
+  /* Quantity stepper — the one commerce control with no institutional analogue. */
+  .qty-stepper {
+    @apply inline-flex items-stretch border border-form-border bg-form-bg;
+  }
+
+  .qty-stepper__button {
+    @apply flex min-h-11 w-11 items-center justify-center text-lg text-ink transition-colors;
+    transition-duration: var(--duration-feedback);
+  }
+
+  .qty-stepper__button:hover:not(:disabled) {
+    @apply bg-surface-muted;
+  }
+
+  .qty-stepper__button:disabled {
+    @apply cursor-not-allowed text-stone-deep;
+  }
+
+  .qty-stepper__value {
+    @apply min-h-11 w-14 border-x border-form-border bg-transparent text-center text-body text-ink;
+    appearance: textfield;
+  }
+
+  /* ============================================================
+   * State messaging
+   *
+   * Every variant pairs its colour with a label or icon — colour is never the
+   * only signal (WCAG 1.4.1).
+   * ============================================================ */
+  .state-banner {
+    @apply flex items-start gap-3 border-l-2 px-4 py-3.5 text-[0.9375rem] leading-relaxed;
+  }
+
+  .state-banner--success {
+    @apply border-state-success bg-state-success-wash text-state-success;
+  }
+
+  .state-banner--warning {
+    @apply border-state-warning bg-state-warning-wash text-state-warning;
+  }
+
+  .state-banner--danger {
+    @apply border-state-danger bg-state-danger-wash text-state-danger;
+  }
+
+  .state-banner--info {
+    @apply border-state-info bg-state-info-wash text-state-info;
+  }
+
+  /* Availability. Out of stock is neutral, not red: it is not an error. */
+  .availability {
+    @apply inline-flex items-center gap-2 text-eyebrow font-semibold uppercase tracking-[0.14em];
+  }
+
+  .availability::before {
+    content: "";
+    @apply block h-1.5 w-1.5 shrink-0 rounded-full bg-current;
+  }
+
+  .availability--in {
+    @apply text-stock-in;
+  }
+
+  .availability--low {
+    @apply text-stock-low;
+  }
+
+  .availability--out {
+    @apply text-stock-out;
+  }
+
+  /* ============================================================
+   * Commerce layout
+   * ============================================================ */
+  .product-grid {
+    @apply grid grid-cols-2 gap-x-(--grid-gutter) gap-y-12 lg:grid-cols-3 xl:grid-cols-4;
+  }
+
+  /* One consistent ratio for every product image, sitewide. */
+  .product-figure {
+    @apply relative w-full overflow-hidden bg-surface-muted;
+    aspect-ratio: 4 / 5;
+  }
+
+  .product-figure img {
+    @apply h-full w-full object-cover;
+    transition: transform var(--duration-image) var(--ease-standard);
+  }
+
+  .product-card:hover .product-figure img {
+    transform: scale(1.03);
+  }
+
+  .price {
+    @apply font-serif text-[1.25rem] leading-none text-brand-text tabular-nums;
+  }
+
+  /* ============================================================
+   * Overlays — drawer and dialog
+   * ============================================================ */
+  .overlay-scrim {
+    @apply fixed inset-0 z-40 bg-noir-deep/55;
+    animation: overlayIn var(--duration-drawer) var(--ease-standard);
+  }
+
+  .drawer-panel {
+    @apply fixed inset-y-0 right-0 z-50 flex w-full max-w-md flex-col bg-paper shadow-panel;
+    animation: drawerIn var(--duration-drawer) var(--ease-entrance);
+  }
+
+  .dialog-panel {
+    @apply fixed left-1/2 top-1/2 z-50 w-[calc(100%-2rem)] max-w-lg -translate-x-1/2 -translate-y-1/2 border border-rule bg-paper p-6 shadow-panel sm:p-8;
+    animation: dialogIn var(--duration-dropdown) var(--ease-entrance);
+  }
+
+  /* ============================================================
+   * Empty, loading and error states
+   * ============================================================ */
+  .state-block {
+    @apply flex flex-col items-start gap-4 border-t border-rule py-14 sm:py-20;
+  }
+
+  .state-block__title {
+    @apply font-serif text-lead text-ink;
+  }
+
+  .state-block__body {
+    @apply max-w-(--measure-tight) text-body text-ink-soft;
+  }
+
+  .skeleton {
+    @apply block bg-surface-muted;
+    animation: skeletonPulse 1.4s var(--ease-standard) infinite;
+  }
+}
+
+@keyframes overlayIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes drawerIn {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes dialogIn {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -48%) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+@keyframes skeletonPulse {
+  50% {
+    opacity: 0.5;
   }
 }
 
