@@ -21,6 +21,7 @@ export default function RegulatoryPage() {
         variant="light"
         crumb="Regulatory Science"
         parent={{ label: "Science", href: "/science" }}
+        path="/science/regulatory"
         kicker="ORIGINA / Evidence & Quality"
         title={
           <>

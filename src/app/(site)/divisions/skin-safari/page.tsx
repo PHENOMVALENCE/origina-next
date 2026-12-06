@@ -31,6 +31,7 @@ export default function SkinSafariPage() {
         variant="dark"
         crumb="Skin Safari™"
         parent={{ label: "Divisions", href: "/divisions" }}
+        path="/divisions/skin-safari"
         kicker="Division / Scientific communication"
         title={
           <>

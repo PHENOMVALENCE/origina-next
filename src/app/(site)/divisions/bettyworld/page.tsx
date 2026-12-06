@@ -32,6 +32,7 @@ export default function BettyWorldPage() {
         variant="dark"
         crumb="BettyWorld"
         parent={{ label: "Divisions", href: "/divisions" }}
+        path="/divisions/bettyworld"
         kicker="Division / Everyday dermatological skincare"
         title={
           <>
@@ -102,4 +103,4 @@ export default function BettyWorldPage() {
     </DivisionTheme>
   );
 }
-
+

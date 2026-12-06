@@ -4,6 +4,63 @@ Living record of what's been done, session by session. Update this in the same c
 immediately following `docs:` commit) whenever meaningful progress lands. Newest entries at top.
 See `docs/ROADMAP.md` for the phased plan this is tracked against.
 
+## Session 2026-12-06 — Phase 2 institutional correctness
+
+Branch `codex/institutional-frontend`, stacked on `codex/design-foundation` (PR #29).
+
+**Sequencing change, at the owner's direction:** finish the platform implementation before any
+UI/UX work. Phase 2's correctness items landed; its design items (homepage recomposition,
+navigation simplification, thin-route elevation) are deferred until after Phases 3–7. The
+navigation in particular cannot be settled before it is known whether a Shop entry exists.
+
+**Publications have their own pages.** Bodies rendered inline on `/updates` inside a `<details>`,
+so no publication had a URL: nothing to share, nothing for the sitemap, no per-article metadata,
+and `publications.slug` — unique — was used by no route. `/updates/[slug]` now carries `Article`
+and OpenGraph metadata and appears in the sitemap. A new `lib/publications/public.ts` filters to
+`status = 'published'` **at the query level**, so a draft cannot reach a public route by accident,
+and is marked `server-only`.
+
+**Reads are cached and tagged.** `unstable_cache` tagged `publications`, replacing
+`force-dynamic` re-querying on every visit; `savePublicationAction` clears the tag with
+`revalidateTag(tag, "max")`. Cache Components (`use cache` / `cacheTag`) would be the newer API,
+but it needs `cacheComponents: true`, which changes rendering app-wide — a deliberate migration,
+not a side effect of this change.
+
+**Two real bugs found while working here:**
+
+- **The publication save action swallowed its own redirect.** `redirect()` works by throwing
+  `NEXT_REDIRECT`, and the call sat inside a `try/catch`, so saving returned
+  `{ error: "NEXT_REDIRECT" }` to the form and never navigated.
+- **`/admin/setup` was prerendered.** `userCount()` ran at build time, so "does an owner already
+  exist?" was answered once at build and frozen — which would leave an unrestricted setup route
+  live after initialization. It also failed the entire build when `DATABASE_URL` was set but
+  unreachable; on Vercel that variable is present during the build. Confirmed by building against
+  an unreachable database before and after the fix.
+
+**Database failure now reads as failure.** Verified in production mode both ways: with no
+`DATABASE_URL`, `/updates` returns **200** with an honest notice and `/updates/unknown` returns
+**404**; with `DATABASE_URL` set but unreachable, `/updates` returns **500** and the error
+boundary. Previously both rendered as 200 with "the publication archive is being prepared". The
+sitemap is the one place a swallowed error is correct — it degrades to static routes and logs,
+rather than 500-ing the whole file.
+
+**Structured data.** `BreadcrumbList` is emitted by the `Breadcrumbs` component from the same
+props that render the visible trail, so markup and structured data cannot disagree; applied to ten
+nested science and division routes plus publication pages. `Person` on `/founder` asserts name,
+role and affiliation only — no awards, credentials or qualifications, none being verifiable from
+approved source content, with a test guarding against those keys.
+
+**Content fix:** `/about` section ordinals ran 01, 02, 04, 05, 06, 07 — 03 was missing.
+
+**Validation:** `npm run lint` clean · `npm test` 61/61 · `npm run build` passes, 41 paths.
+
+**Not verified:** the rendered error-boundary UI. It is a client boundary, so the server HTML does
+not contain it and `curl` cannot see it; this session had no window open, so the browser pane could
+not be driven. The HTTP status change (200 → 500) and the absence of the false empty-state text
+were verified.
+
+---
+
 ## Session 2026-11-30 (b) — Phase 1 design foundation
 
 Branch `codex/design-foundation`, stacked on `codex/redevelopment-audit` (PR #28) so the diffs stay

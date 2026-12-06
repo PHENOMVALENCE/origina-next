@@ -22,6 +22,7 @@ export default function NoviaPage() {
         variant="dark"
         crumb="NOVIA™"
         parent={{ label: "Divisions", href: "/divisions" }}
+        path="/divisions/novia"
         kicker="Luxury body care"
         title={
           <>

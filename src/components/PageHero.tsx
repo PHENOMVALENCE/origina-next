@@ -43,6 +43,7 @@ function HeroImage({
 export function PageHero({
   crumb,
   parent,
+  path,
   kicker,
   title,
   intro,
@@ -53,6 +54,8 @@ export function PageHero({
   crumb: string;
   /** Optional intermediate breadcrumb level, e.g. { label: "Science", href: "/science" }. */
   parent?: BreadcrumbParent;
+  /** Current path; supply on nested routes to emit BreadcrumbList structured data. */
+  path?: string;
   kicker?: string;
   title: React.ReactNode;
   intro?: string;
@@ -70,7 +73,7 @@ export function PageHero({
 
   const copy = (
     <>
-      <Breadcrumbs crumb={crumb} parent={parent} dark={dark} />
+      <Breadcrumbs crumb={crumb} parent={parent} path={path} dark={dark} />
       {kicker ? <Eyebrow tone={dark ? "dark" : "default"}>{kicker}</Eyebrow> : null}
       <h1 className="display-title max-w-4xl">{title}</h1>
       {intro ? (

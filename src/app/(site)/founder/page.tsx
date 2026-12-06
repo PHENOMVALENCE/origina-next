@@ -7,6 +7,7 @@ import { MediaFigure, PhotoGrid, SplitSection } from "@/components/SplitSection"
 import { LeadCopy } from "@/components/ui/LeadCopy";
 import { createPageMetadata } from "@/lib/metadata";
 import { founderImages } from "@/lib/content/images";
+import { founderJsonLd } from "@/lib/site";
 
 export const metadata: Metadata = createPageMetadata({
   title: "Dr. Elizabeth Consoli — Founder of ORIGINA™",
@@ -25,6 +26,12 @@ const roles = [
 export default function FounderPage() {
   return (
     <>
+      {/* Name, role and affiliation only — no credentials or awards are
+          asserted that the approved source content does not already state. */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(founderJsonLd) }}
+      />
       <PageHero
         variant="light"
         crumb="Founder"

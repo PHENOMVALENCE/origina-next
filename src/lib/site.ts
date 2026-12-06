@@ -51,6 +51,52 @@ export const organizationJsonLd = {
   },
 } as const;
 
+/**
+ * `BreadcrumbList` structured data for a nested route.
+ *
+ * The visible `Breadcrumbs` component already renders the trail; this exposes
+ * the same trail to search engines. Pass the full path including Home.
+ */
+export function breadcrumbJsonLd(trail: Array<{ name: string; path: string }>) {
+  const base = getSiteUrl();
+
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: trail.map((entry, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: entry.name,
+      item: `${base}${entry.path === "/" ? "" : entry.path}`,
+    })),
+  };
+}
+
+/**
+ * `Person` structured data for the founder.
+ *
+ * Deliberately minimal: name, role and affiliation only. No awards,
+ * credentials, qualifications or honours are asserted here — none are
+ * verifiable from the approved source content, and inventing them is exactly
+ * the claim-safety failure the content rules forbid.
+ */
+export const founderJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: "Dr. Elizabeth Consoli",
+  jobTitle: "Founder",
+  worksFor: {
+    "@type": "Organization",
+    name: siteName,
+    url: getSiteUrl(),
+  },
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Dar es Salaam",
+    addressCountry: "TZ",
+  },
+} as const;
+
 /** Public routes included in sitemap.xml */
 export const publicRoutes = [
   "",
