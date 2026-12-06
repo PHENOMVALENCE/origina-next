@@ -1,6 +1,7 @@
 "use server";
 
 import { and, eq } from "drizzle-orm";
+import { revalidateTag } from "next/cache";
 import { redirect } from "next/navigation";
 import { getDb } from "@/db";
 import { enquiries, users } from "@/db/schema";
@@ -16,6 +17,7 @@ import {
   savePublication,
   validatePublicationInput,
 } from "@/lib/publications/admin";
+import { PUBLICATIONS_TAG } from "@/lib/publications/public";
 
 export type AuthActionState = {
   error?: string;
@@ -204,7 +206,6 @@ export async function savePublicationAction(
     });
 
     await auditEvent("publication.saved", { slug: input.slug }, session.user.id);
-    redirect("/admin/publications");
   } catch (error) {
     const message = error instanceof Error ? error.message : "Unable to save publication.";
     if (message.includes("unique") || message.includes("duplicate")) {
@@ -212,4 +213,22 @@ export async function savePublicationAction(
     }
     return { error: message };
   }
+
+  /*
+   * The public archive and the saved article are both stale now. "max" is the
+   * recommended profile: visitors are served stale content while the
+   * revalidation runs in the background, rather than one request blocking on
+   * it. The single-argument form is deprecated in Next 16.
+   */
+  revalidateTag(PUBLICATIONS_TAG, "max");
+
+  /*
+   * Outside the try/catch on purpose. `redirect()` works by throwing a
+   * NEXT_REDIRECT error; inside the block above, the catch swallowed it and
+   * returned `{ error: "NEXT_REDIRECT" }`, so saving a publication showed that
+   * string as a form error and never navigated. Next's own docs: "redirect
+   * throws an error so it should be called outside the try block when using
+   * try/catch statements."
+   */
+  redirect("/admin/publications");
 }
