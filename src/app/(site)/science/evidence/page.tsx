@@ -24,6 +24,7 @@ export default function EvidencePage() {
         variant="light"
         crumb="Evidence"
         parent={{ label: "Science", href: "/science" }}
+        path="/science/evidence"
         kicker="ORIGINA / Evidence & Quality"
         title={
           <>

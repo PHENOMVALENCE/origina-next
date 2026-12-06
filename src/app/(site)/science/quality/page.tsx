@@ -21,6 +21,7 @@ export default function QualityPage() {
         variant="light"
         crumb="Quality & Safety"
         parent={{ label: "Science", href: "/science" }}
+        path="/science/quality"
         kicker="ORIGINA / Evidence & Quality"
         title={
           <>

@@ -32,6 +32,7 @@ export default function BMelanoxPage() {
         variant="dark"
         crumb="B-Melanox™"
         parent={{ label: "Divisions", href: "/divisions" }}
+        path="/divisions/b-melanox"
         kicker="Scientific pigmentation division"
         title={
           <>

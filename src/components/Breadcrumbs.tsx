@@ -1,14 +1,23 @@
 import Link from "next/link";
+import { breadcrumbJsonLd } from "@/lib/site";
 
 export type BreadcrumbParent = { label: string; href: string };
 
 export function Breadcrumbs({
   crumb,
   parent,
+  path,
   dark = false,
 }: {
   crumb: string;
   parent?: BreadcrumbParent;
+  /**
+   * The current page's path. Supply it on nested routes to emit matching
+   * `BreadcrumbList` structured data alongside the visible trail — the markup
+   * and the structured data then cannot disagree, because both are built from
+   * these props.
+   */
+  path?: string;
   dark?: boolean;
 }) {
   const linkClass = `transition-colors ${dark ? "hover:text-gold" : "hover:text-crimson"}`;
@@ -20,8 +29,22 @@ export function Breadcrumbs({
    */
   const mutedClass = dark ? "text-stone" : "text-stone-deep";
 
+  const jsonLd = path
+    ? breadcrumbJsonLd([
+        { name: "Home", path: "/" },
+        ...(parent ? [{ name: parent.label, path: parent.href }] : []),
+        { name: crumb, path },
+      ])
+    : null;
+
   return (
     <nav aria-label="Breadcrumb" className={`breadcrumb ${mutedClass}`}>
+      {jsonLd ? (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
+      ) : null}
       <Link href="/" className={linkClass}>
         Home
       </Link>

@@ -22,6 +22,7 @@ export default function ResponsibleSciencePage() {
         variant="light"
         crumb="Responsible Science"
         parent={{ label: "Science", href: "/science" }}
+        path="/science/responsible-science"
         kicker="Institutional doctrine"
         title={
           <>

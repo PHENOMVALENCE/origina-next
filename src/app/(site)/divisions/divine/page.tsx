@@ -58,6 +58,7 @@ export default function DivinePage() {
 
         crumb="DIVINE™"
         parent={{ label: "Divisions", href: "/divisions" }}
+        path="/divisions/divine"
 
         kicker="Division / Luxury makeup science"
 

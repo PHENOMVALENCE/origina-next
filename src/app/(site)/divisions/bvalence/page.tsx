@@ -23,6 +23,7 @@ export default function BValencePage() {
         variant="dark"
         crumb="BValence™"
         parent={{ label: "Divisions", href: "/divisions" }}
+        path="/divisions/bvalence"
         kicker="Division / Ageing & longevity biology"
         title={
           <>
@@ -64,4 +65,4 @@ export default function BValencePage() {
     </>
   );
 }
-
+
