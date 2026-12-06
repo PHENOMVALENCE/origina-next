@@ -133,7 +133,7 @@ export default function AboutPage() {
       <Section
         id="philosophy"
         tone="noir"
-        eyebrow="04 · Philosophy"
+        eyebrow="03 · Philosophy"
         title="The beliefs beneath the work."
         intro="Our philosophy guides every decision, formula, collaboration, and hire."
       >
@@ -148,7 +148,7 @@ export default function AboutPage() {
         </div>
       </Section>
 
-      <Section id="founder" tone="paper" eyebrow="05 · Founder">
+      <Section id="founder" tone="paper" eyebrow="04 · Founder">
         <SplitSection>
           <EditorialImage image={founderImages.portraitClinical} variant="portrait" tone="light" />
           <div>
@@ -179,7 +179,7 @@ export default function AboutPage() {
         </cite>
       </QuoteBand>
 
-      <Section id="mandate" tone="paper" eyebrow="06 · Mandate">
+      <Section id="mandate" tone="paper" eyebrow="05 · Mandate">
         <SplitSection reverse>
           <PhotoGrid
             images={[
@@ -214,7 +214,7 @@ export default function AboutPage() {
       <Section
         id="architecture"
         tone="sunk"
-        eyebrow="07 · Architecture"
+        eyebrow="06 · Architecture"
         title="The roles that move ideas forward."
         intro="Origina is building a multidisciplinary organisation. These functions define the capability being assembled as the institution grows."
       >
