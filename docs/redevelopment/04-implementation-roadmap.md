@@ -106,19 +106,42 @@ dev-only (`drizzle-kit`) and need a breaking change, so they are deferred to Pha
 **Not blocked. Highest value per unit of effort.** It is also the only phase that improves the
 institutional site whether or not commerce ever launches.
 
-### Phase 2 — Institutional frontend
+### Phase 2 — Institutional frontend 🟨 correctness done, design deferred (2026-12-06)
 
-- [ ] `/updates/[slug]` detail route with per-article metadata, `Article` JSON-LD, sitemap entries
-- [ ] Replace silent `catch { items = [] }` with real error boundaries and an operator signal
-- [ ] Cache `/updates` with tag revalidation instead of `force-dynamic`
-- [ ] Homepage recomposition against doc 03; simplify nav to four top-level items with redirects
-- [ ] Per-page Open Graph images; `BreadcrumbList` on nested routes, `Person` on `/founder`
-- [ ] Elevate the thin routes (`/divisions/bvalence`, `/divisions/skin-safari`,
+> **Sequencing change (2026-12-06), at the owner's direction:** finish the platform
+> implementation before any UI/UX work. Phase 2's *correctness* items are done; its *design* items
+> (homepage recomposition, navigation simplification, thin-route elevation) are deferred until
+> after Phases 3–7. They are design decisions, not defects, and they would be re-opened by the
+> commerce work anyway — the navigation cannot be settled before it is known whether a Shop entry
+> exists.
+
+- [x] `/updates/[slug]` detail route with per-article metadata, `Article` JSON-LD, sitemap entries
+- [x] Replace silent `catch { items = [] }` with real error boundaries and an operator signal —
+      verified in production mode both ways: no `DATABASE_URL` → 200 with an honest notice;
+      `DATABASE_URL` set but unreachable → 500 and the error boundary
+- [x] Cache `/updates` with tag revalidation instead of `force-dynamic`
+- [ ] **Deferred.** Homepage recomposition against doc 03; simplify nav to four top-level items
+      with redirects
+- [x] `BreadcrumbList` on nested routes, `Person` on `/founder` — per-page Open Graph images
+      remain outstanding, with the photography shortfall in `01-current-state-audit.md` §5
+- [ ] **Deferred.** Elevate the thin routes (`/divisions/bvalence`, `/divisions/skin-safari`,
       `/intellectual-property`, `/platforms`, `/science/quality`,
       `/science/responsible-science`, `/terms`) typographically — no new copy
-- [ ] Clear the open `docs/ROADMAP.md` Phase 6 items (section ordinals, `PageHero meta`, footnote
-      apparatus, `SectionNav` rollout)
-- [ ] Branded error, unavailable and maintenance pages
+- [ ] **Deferred.** Clear the remaining `docs/ROADMAP.md` Phase 6 items (`PageHero meta`, footnote
+      apparatus, `SectionNav` rollout). The section-ordinal bug is fixed: `/about` ran 01, 02, 04,
+      05, 06, 07 with no 03.
+- [x] Branded error, unavailable and maintenance pages
+
+**Unplanned, found and fixed:**
+
+- **The publication save action swallowed its own redirect.** `redirect()` works by throwing
+  `NEXT_REDIRECT`, and the call sat inside a `try/catch`, so saving a publication returned
+  `{ error: "NEXT_REDIRECT" }` and never navigated. Next's own docs: "redirect throws an error so
+  it should be called outside the try block".
+- **`/admin/setup` was prerendered**, so `userCount()` ran at build time. Its guard — does an owner
+  already exist? — was answered once at build and frozen, which would leave an unrestricted setup
+  route live after initialization. It also failed the whole build when `DATABASE_URL` was set but
+  unreachable, and on Vercel that variable is present during the build.
 
 ### Phase 3 — Commerce foundation (first vertical slice)
 
